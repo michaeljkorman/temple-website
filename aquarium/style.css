@@ -1,0 +1,101 @@
+@font-face {
+    font-family: "Geist Mono Italic";
+    src: url("/fonts/GeistMono-Italic-VariableFont_wght.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Geist Mono Bold";
+    src: url("/fonts/GeistMono-VariableFont_wght.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Geist Mono";
+    src: url("/fonts/GeistMono-VariableFont_wght.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #fff;
+    color: #111;
+    font-family: "Geist Mono", monospace;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+main {
+    width: min(100% - 40px, 620px);
+    margin: 72px auto;
+}
+
+h1 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 48px;
+}
+
+p {
+    margin: 0 0 24px;
+}
+
+.choices {
+    margin-top: 40px;
+}
+
+.choices a {
+    display: block;
+    margin: 12px 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
+
+a:hover {
+    opacity: 0.55;
+}
+
+.back {
+    margin-top: 64px;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    main {
+        margin: 40px auto;
+    }
+
+    h1 {
+        margin-bottom: 36px;
+    }
+}
+
+/* .media.screenshot {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 32px 0;
+} */
+
+img.media.screenshot {
+    display: block;
+    width: 320px;
+    max-width: 100%;
+    height: auto;
+    margin: 32px auto;
+}
