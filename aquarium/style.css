@@ -99,3 +99,19 @@ img.media.screenshot {
     height: auto;
     margin: 32px auto;
 }
+
+.aquarium-footer {
+  text-align: center;
+  padding: 40px 0 20px;
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.aquarium-footer a {
+  color: #888;
+  text-decoration: none;
+}
+
+.aquarium-footer a:hover {
+  color: #555;
+}
