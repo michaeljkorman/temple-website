@@ -393,7 +393,7 @@
     <div class="question">
         <h1>The Gate of Intent – Entry Form</h1>
 
-        <p>⛩️ The <lex-term term="gate">gates</lex-term> of the <lex-term>temple</lex-term> respond only to those who act with <lex-term>intent</lex-term>. By submitting this <lex-term term="Gate of Intent">form</lex-term>, your <lex-term>intent</lex-term> will be recorded. The <lex-term>priest</lex-term> (me) will personally review it and begin an email exchange within 24 hours. Until then, you remain in the <lex-term>courtyard</lex-term> with the others.</p>
+        <p>⛩️ The <lex-term term="gate">gates</lex-term> of the <lex-term>temple</lex-term> respond only to those who act with <lex-term>intent</lex-term>. By submitting this <lex-term term="Gate of Intent">form</lex-term>, your <lex-term>intent</lex-term> will be recorded. The <lex-term>priest</lex-term> will personally review it and begin an email exchange within 24 hours. Until then, you remain in the <lex-term>courtyard</lex-term> with the others.</p>
 
         <p>🜃⦲</p>
 
@@ -429,7 +429,7 @@
             <div id="declaration-char-count" class="char-count">500 characters remaining</div>
         </div>
 
-        <!-- <div class="question">
+        <div class="question">
             <label class="question-title required">Conditions of Engagement</label>
             <p class="description">You must agree to all conditions to <lex-term>enter</lex-term>.</p>
             <div class="checkbox-group">
@@ -439,23 +439,25 @@
                 <label for="cond2">I confirm I wish to receive a teaching by letting the temple guide me.</label>
                 <input type="checkbox" id="cond3" name="conditions" value="consent_contact" required>
                 <label for="cond3">I consent to being contacted at this email regarding my request.</label>
-                <input type="checkbox" id="cond4" name="conditions" value="understand_gate" required>
-                <label for="cond4">I understand the Gate does not open for trolling, wasting time, or malicious intent, and that throwaway accounts will be rejected.</label>
+                <input type="checkbox" id="cond4" name="conditions" value="arg_religion" required>
+                <label for="cond4">I understand the temple is neither an ARG (alternate reality game) nor a religion/cult.</label>
+                <input type="checkbox" id="cond5" name="conditions" value="understand_gate" required>
+                <label for="cond5">I understand the Gate does not open for trolling, wasting time, or malicious intent, and that throwaway accounts will be rejected.</label>
             </div>
-        </div> -->
+        </div>
 
         <div class="question">
-            <label class="question-title" for="message">Optional Message to the <lex-term>Priest</lex-term> (me)</label>
+            <label class="question-title" for="message">Optional Message to the <lex-term>Priest</lex-term></label>
             <p class="description">Any additional questions or information you wish to include. If we’ve had prior communication, also <strong>include any details that will help me recognize you</strong> (unless already provided above).</p>
             <textarea id="message" maxlength="500" name="message"></textarea>
             <div id="message-char-count" class="char-count">500 characters remaining</div>
         </div>
 
-        <p class="payment-text">
+        <!-- <p class="payment-text">
             Your <lex-term>offering</lex-term> has opened the <lex-term term="Gate of Intent">Gate</lex-term>. When ready, you may declare your <lex-term>intent</lex-term>.
-        </p>
+        </p> -->
 
-        <!-- <p class="receipt-text">A copy of your response will be sent to the email you provided.</p> -->
+        <p class="receipt-text">A copy of your response will be sent to the email you provided.</p>
 
         <button id="submitBtn" type="submit">
             <span class="btn-text" style="display: inline-block">Knock on the Gate</span>
@@ -490,8 +492,8 @@
                 const conditions = Array.from(form.querySelectorAll('input[name="conditions"]:checked'))
                     .map(cb => cb.value)
                     .join('; ');
-                //data.set('conditions', conditions);
-                data.set('conditions', 'N/A');
+                data.set('conditions', conditions);
+                //data.set('conditions', 'N/A');
 
                 const payload = Object.fromEntries(data.entries());
 
@@ -503,6 +505,9 @@
                     });
                 }
 
+                // Wait 2 seconds before redirecting to the thank you page
+                await new Promise(resolve => setTimeout(resolve, 2000));
+
                 const response = await fetch(`${GATE_API_BASE_URL}/submit`, {
                     method: 'POST',
                     body: JSON.stringify(payload),
@@ -512,7 +517,6 @@
                 });
 
                 const result = await response.json();
-
                 if (response.ok) {
                     /* STRIPE:
                     if (result.status === 'payment_required') {
@@ -535,40 +539,40 @@
 
         // Stripe check + Fog effect
         document.addEventListener("DOMContentLoaded", async () => {
-            const params = new URLSearchParams(window.location.search);
-            const session_id = params.get("session_id");
+            // const params = new URLSearchParams(window.location.search);
+            // const session_id = params.get("session_id");
 
-            // Verify payment first
-            if (!session_id) {
-                alert("No payment session found.");
-                window.location.href = "/";
-                return;
-            }
+            // // Verify payment first
+            // if (!session_id) {
+            //     alert("No payment session found.");
+            //     window.location.href = "/";
+            //     return;
+            // }
 
-            try {
-                const res = await fetch(`${GATE_API_BASE_URL}/offering/verify-session?session_id=${session_id}`);
-                const data = await res.json();
-                if (data.status !== "ok") {
-                    alert("Payment not verified.");
-                    window.location.href = "/";
-                    return;
-                }
-            } catch (err) {
-                console.error(err);
-                alert("Error verifying payment.");
-                window.location.href = "/";
-                return;
-            }
+            // try {
+            //     const res = await fetch(`${GATE_API_BASE_URL}/offering/verify-session?session_id=${session_id}`);
+            //     const data = await res.json();
+            //     if (data.status !== "ok") {
+            //         alert("Payment not verified.");
+            //         window.location.href = "/";
+            //         return;
+            //     }
+            // } catch (err) {
+            //     console.error(err);
+            //     alert("Error verifying payment.");
+            //     window.location.href = "/";
+            //     return;
+            // }
 
-            // At this point, payment verified → continue fog reveal
-            console.log("payment verified, continuing...");
+            // // At this point, payment verified → continue fog reveal
+            // console.log("payment verified, continuing...");
 
-            // Fire PostHog event
-            if (window.posthog) {
-                posthog.capture("paid_gate_of_intent", {
-                    session_id: session_id
-                });
-            }
+            // // Fire PostHog event
+            // if (window.posthog) {
+            //     posthog.capture("paid_gate_of_intent", {
+            //         session_id: session_id
+            //     });
+            // }
 
             const vid = document.getElementById("fog-video");
             const placeholder = document.getElementById("fog-placeholder");
