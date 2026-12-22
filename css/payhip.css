@@ -1,0 +1,58 @@
+/* This file is to be copy-pasted into the Payhip store builder. */
+
+@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:ital,wght@0,100..900;1,100..900&display=swap');
+
+h1, h2, h3, h4, body, .btn, .custom-style-font-regular, .custom-style-font-heading, 
+.custom-style-font-button, .custom-style-font-regular, 
+div[class*='font-section-']  {
+font-family: "Geist Mono", ui-monospace, monospace !important;
+}
+
+.header-title a {
+    pointer-events: none;
+    cursor: default;
+}
+
+.header-actions, .header-burger {
+    display: none !important;
+}
+
+.product-wishlist-links-wrapper {
+    display: none !important;
+}
+
+.payhip-buy-button {
+/*background-color: #420061 !important;*/
+/*background-color: #18121c !important;*/
+/*color: white !important;*/
+}
+.add-to-cart-button {
+display: none;
+background-color: white !important;
+color: black !important;
+}
+/*
+body::before {
+content: "";
+position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+ background: rgba(255, 255, 255, 0.363); 
+  backdrop-filter: blur(0.6px);
+  z-index: 50;
+  pointer-events: none;
+}*/
+
+@media (max-width: 767px) {
+  .group-footer-wrapper,
+  .group-footer-wrapper .text,
+  .group-footer-wrapper .text p {
+    text-align: center !important;
+  }
+}
+
+.header-title-logo {
+display: none;
+}
