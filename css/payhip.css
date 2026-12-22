@@ -8,10 +8,10 @@ div[class*='font-section-']  {
 font-family: "Geist Mono", ui-monospace, monospace !important;
 }
 
-.header-title a {
+/* .header-title a {
     pointer-events: none;
     cursor: default;
-}
+} */
 
 .header-actions, .header-burger {
     display: none !important;
